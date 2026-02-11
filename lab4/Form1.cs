@@ -1,10 +1,107 @@
+using System.Windows.Forms;
+
 namespace lab4
 {
+    [TestClass]
 	public partial class Form1 : Form
 	{
 		public Form1()
 		{
 			InitializeComponent();
 		}
-	}
+        public class Book
+        {
+            public string Title { get; set; }
+            public string Author { get; set; }
+
+            public virtual string GetInfo()
+            {
+                return $"{Title} by {Author}";
+            }
+        }
+
+        public class Magazine : Book
+        {
+            private int _issueNumber;
+            public int IssueNumber
+            {
+                get { return _issueNumber; }
+                set
+                {
+                    if (value < 0) throw new ArgumentException("Cannot be negative");
+                    _issueNumber = value;
+                }
+            }
+            public override string GetInfo()
+            {
+                return $"{Title} - Issue {IssueNumber}";
+            }
+        }
+
+        public class EBook : Book
+        {
+            public double FileSizeMb { get; set; }
+
+            public override string GetInfo()
+            {
+                return $"{Title} (Ebook, {FileSizeMb}MB)";
+            }
+        }
+        private void ProcessBooks(Book[] books)
+        {
+            listBox1.Items.Clear();
+            foreach (Book book in books)
+            {
+                listBox1.Items.Add(book.GetInfo());
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Book[] books =
+                {
+                    new Book { Title = "Clean Code", Author = "Robert C. Martin" },
+                    new Magazine { Title = "Tech Weekly", IssueNumber = 45 },
+                    new EBook { Title = "C# in Depth", Author = "Jon Skeet", FileSizeMb = 5.2 },
+                    new TextBook { Title = "Solving Integrals like a Pro", Subject = "Calculus" },
+                    new AudioBook { Title = "The Lone Penguin", Narrator = "David Attenborough", Duration = 120 }
+                };
+
+            ProcessBooks(books);
+        }
+
+        public class TextBook : Book
+        {
+            public string Subject { get; set; }
+            public override string GetInfo()
+            {
+                return $"{Title} - {Subject} TextBook";
+            }
+        }
+
+        public class AudioBook : Book
+        {
+            public string Narrator { get; set; }
+            public int Duration { get; set; }
+
+            public override string GetInfo()
+            {
+                return $"{Title} - {Duration} minutes with {Narrator}";
+            }
+        }
+        [TestMethod]
+        public void TestBookCreation()
+        {
+            Book book = new Book() { Title = "C# Programming", Author = "John Smith" };
+            Assert.AreEqual("C# Programming", book.Title);
+            Assert.AreEqual("John Smith", book.Author);
+        }
+        [TestMethod]
+        public void TestMagazineCreation()
+        {
+            Magazine magazine = new Magazine() { Title = "Tech Weekly", Author = "Jane Doe", IssueNumber = 12 };
+            Assert.AreEqual("Tech Weekly", magazine.Title);
+            Assert.AreEqual(12, magazine.IssueNumber);
+        }
+    }
 }
