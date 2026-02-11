@@ -11,7 +11,19 @@ namespace lab4
 		}
         public class Book
         {
-            public string Title { get; set; }
+            private string _title; 
+            public string Title
+            {
+                get { return _title; }
+                set
+                {
+                    if (string.IsNullOrWhiteSpace(value))
+                    {
+                        throw new ArgumentException("Title cannot be empty.");
+                    }
+                    _title = value;
+                }
+            }
             public string Author { get; set; }
 
             public virtual string GetInfo()
@@ -72,7 +84,20 @@ namespace lab4
 
         public class TextBook : Book
         {
-            public string Subject { get; set; }
+            private string _subject;
+
+            public string Subject
+            {
+                get { return _subject; }
+                set
+                {
+                    if (string.IsNullOrWhiteSpace(value))
+                    {
+                        throw new ArgumentException("Subject cannot be empty.");
+                    }
+                    _subject = value;
+                }
+            }
             public override string GetInfo()
             {
                 return $"{Title} - {Subject} TextBook";

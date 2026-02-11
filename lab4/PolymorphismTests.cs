@@ -33,5 +33,23 @@ namespace lab4
                 var magazine = new Magazine { Title = "Invalid", Author = "Jane Doe", IssueNumber = -1 };
             });
         }
+        [TestMethod]
+        public void TestInvalidBookCreation_EmptyTitle()
+        {
+            Assert.Throws<ArgumentException>(() =>
+            {
+                Book book = new Book { Title = "", Author = "Unknown" };
+            });
+        }
+        [TestMethod]
+        public void TestInvalidTextBookCreation_EmptySubject()
+        {
+            // We expect an ArgumentException because the Subject is empty ("")
+            Assert.Throws<ArgumentException>(() =>
+            {
+                // This line attempts to create the invalid object
+                TextBook tb = new TextBook { Title = "Calculus 101", Subject = "" };
+            });
+        }
     }
 }
