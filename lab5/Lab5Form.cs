@@ -96,7 +96,8 @@ namespace lab5
 
         private void btnDeleteBook_Click(object sender, EventArgs e)
         {
-            using (var context = new BookstoreContext()) {
+            using (var context = new BookstoreContext())
+            {
                 int bookId = int.Parse(txtBookID.Text);
                 var book = context.Books.FirstOrDefault(b => b.BookID == bookId);
                 if (book != null)
@@ -109,6 +110,20 @@ namespace lab5
                 {
                     MessageBox.Show("Book not found!");
                 }
+            }
+        }
+
+        private void txtSearchBox_TextChanged(object sender, EventArgs e)
+        {
+            using (var context = new BookstoreContext())
+            {
+                string searchTerm = txtSearchBox.Text;
+                var searchResults = context.Books
+                    .Include(b => b.Author)
+                    .Where(b => b.Author.Name.Contains(searchTerm))
+                    .Select(b => $"{b.Title} by {b.Author.Name}")
+                    .ToList();
+                listBoxBooks.DataSource = searchResults;
             }
         }
     }
