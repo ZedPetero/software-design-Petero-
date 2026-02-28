@@ -94,9 +94,22 @@ namespace lab5
             MessageBox.Show("Book and Author updated successfully!");
         }
 
-        private void tnDeleteBook_Click(object sender, EventArgs e)
+        private void btnDeleteBook_Click(object sender, EventArgs e)
         {
-
+            using (var context = new BookstoreContext()) {
+                int bookId = int.Parse(txtBookID.Text);
+                var book = context.Books.FirstOrDefault(b => b.BookID == bookId);
+                if (book != null)
+                {
+                    context.Books.Remove(book);
+                    context.SaveChanges();
+                    MessageBox.Show("Book deleted successfully!");
+                }
+                else
+                {
+                    MessageBox.Show("Book not found!");
+                }
+            }
         }
     }
 }

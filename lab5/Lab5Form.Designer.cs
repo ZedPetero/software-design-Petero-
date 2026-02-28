@@ -136,7 +136,7 @@
             btnDeleteBook.TabIndex = 10;
             btnDeleteBook.Text = "Delete";
             btnDeleteBook.UseVisualStyleBackColor = true;
-            btnDeleteBook.Click += tnDeleteBook_Click;
+            btnDeleteBook.Click += btnDeleteBook_Click;
             // 
             // Lab5Form
             // 
